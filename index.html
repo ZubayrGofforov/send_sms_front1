@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS Target Xizmati</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 50px;
+        }
+        
+        .greeting {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .feature-item {
+            background: #f8f9ff;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .feature-item h3 {
+            color: #667eea;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .feature-item p {
+            color: #555;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+        
+        .example-box {
+            background: #e8f0ff;
+            border-left: 4px solid #667eea;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 6px;
+        }
+        
+        .example-box h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .example-text {
+            background: white;
+            padding: 20px;
+            border-radius: 6px;
+            color: #333;
+            font-size: 1em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            border-left: 3px solid #764ba2;
+        }
+        
+        .audience {
+            background: #f8f9ff;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .audience h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .audience-list {
+            list-style: none;
+        }
+        
+        .audience-list li {
+            padding: 10px 0;
+            color: #555;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .audience-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        .pricing-info {
+            background: #f0f8ff;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .pricing-info h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .pricing-info p {
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        
+        .contact-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 8px;
+            margin-top: 40px;
+        }
+        
+        .contact-section h2 {
+            color: white;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            margin-bottom: 25px;
+        }
+        
+        .contact-items {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        .contact-item {
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 6px;
+        }
+        
+        .contact-item-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+        
+        .contact-item-value {
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+        
+        .footer {
+            background: #f5f5f5;
+            padding: 25px;
+            text-align: center;
+            color: #777;
+            font-size: 0.95em;
+            border-top: 1px solid #ddd;
+        }
+        
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .features,
+            .contact-items,
+            .advantages-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .content {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+        }
+        
+        .print-button {
+            text-align: center;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .print-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1em;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .print-btn:hover {
+            background: #764ba2;
+        }
+        
+        @media print {
+            .print-button {
+                display: none;
+            }
+            
+            body {
+                background: white;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📱 SMS TARGET</h1>
+            <p>Maqsadli Reklama Xizmatı</p>
+        </div>
+        
+        <div class="content">
+            <div class="greeting">
+                <p><strong>Hurmatli o'quv markaz mas'ul shaxslari,</strong></p>
+                <p style="margin-top: 15px;">Sizning o'quv muassasasining faoliyatini kengroq auditoriyaga tanitish va yangi o'quvchilarni samarali jalb etish maqsadida biz <strong>SMS Target</strong> – maqsadli SMS reklama xizmatini taklif etmoqdamiz.</p>
+            </div>
+            
+            <div class="section">
+                <h2>🎯 Xizmatning Asosiy Imkoniyatlari</h2>
+                
+                <div class="features">
+                    <div class="feature-item">
+                        <h3>📊 Aniq Auditoriya</h3>
+                        <p>O'quv markazingiz joylashgan hududdagi OTM talabalariga, shuningdek siz tanlagan geografik va demografik kategoriyalarning har biriga yetkaziladi.</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <h3>✍️ Moslashtirilgan Xabar</h3>
+                        <p>Reklama matnini siz to'liq o'zingiz belgilaysiz. Bizning mutaxassislar matnni samarali qilishda maslahat beradi.</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <h3>💰 Transparent Narx</h3>
+                        <p>Xizmat narxi SMS soni, maqbuliyat darajasi va target auditoriya o'lchami bo'yicha belgilanadi. Qo'shimcha to'lov yo'q.</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <h3>⚡ Tez Yetkazilish</h3>
+                        <p>SMS xabarlari buyurtmaning 24 soat ichida yetkaziladi. Zarus holatda shunga yaqin vaqtda ham tayyoqdir.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>👥 Target Auditoriya</h2>
+                
+                <div class="audience">
+                    <h3>Xabarlar quyidagi kategoriyalarga yuboriladi:</h3>
+                    <ul class="audience-list">
+                        <li>Oliy o'quv muassasalarining hozirgi talabalari</li>
+                        <li>Litseylar va akademik maktablarning o'quvchilari</li>
+                        <li>Kurslar va o'quv markazlariga qiziquvchi shaxslar</li>
+                        <li>Turli kasb-hunarlarning mutaxassislari</li>
+                        <li>Siz belgilagan boshqa kategoriyalardagi foydalanuvchilar</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>📝 Reklama Xabarining Namunasi</h2>
+                
+                <div class="example-box">
+                    <h3>Amaliy Misol:</h3>
+                    <div class="example-text">
+                        📚 <strong>ABC Study Center</strong><br>
+                        IELTS va Ingliz tili kurslariga yangi qabul boshlandi!<br><br>
+                        🎁 <strong>Faqat shu hafta:</strong> 20% chegirma<br>
+                        👨‍🏫 <strong>Tajribali o'qituvchilar</strong> – tarjima qilgan diplomlar<br>
+                        📍 <strong>Manzil:</strong> Chilonzor tumani, 5-mavze, 123-uy<br>
+                        📞 <strong>Tel:</strong> +998 (90) 123-45-67<br><br>
+                        ➡️ Bugun murojaat qil va birinchi darsni bepul oling!
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>💡 Nega SMS Target Xizmatini Tanlash Kerak?</h2>
+                
+                <div class="advantages-grid">
+                    <div class="feature-item">
+                        <h3>📱 Yuqori O'tkazish Darajasi</h3>
+                        <p>SMS xabarlari 98% holda qabul qilinadi. Email yoki ijtimoiy tarmoqlardan ko'ra ancha samarali.</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <h3>🔔 Qo'shimcha Xabar Yo'q</h3>
+                        <p>SMS to'g'ridan-to'g'ri foydalanuvchining telefoninining asosiy ekranida ko'rinadi.</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <h3>📈 Natijadorlik</h3>
+                        <p>Reklama xabarni o'qigandan so'ng foydalanuvchilar tez javob beradi va murojaat qiladi.</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <h3>🛡️ Ishonchlilik</h3>
+                        <p>Barcha yuklangan reklama matnlari va target auditoriya o'zaro kelishuv asosida belgilanadi.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>💳 Narx Siyosati</h2>
+                
+                <div class="pricing-info">
+                    <h3>Narx quyidagi omillarga bog'liq:</h3>
+                    <p>• <strong>SMS soni:</strong> 100 dan 10,000 ta va undan ko'p xabarlari uchun turli tariflar</p>
+                    <p>• <strong>Target auditoriya:</strong> Geografik joylashuvi, tanlangan shahar yoki viloyat</p>
+                    <p>• <strong>Tezlik:</strong> Darhol yetkazish yoki jadvalga ko'ra yetkazish</p>
+                    <p>• <strong>Qo'shimcha xizmatlar:</strong> A/B testlash, natija hisobi va tahlili</p>
+                    <p style="margin-top: 20px; color: #667eea;"><strong>Sizga mosiga keladigan tarifni tanlash uchun biz bilan bog'lanishni iltimas qilamiz!</strong></p>
+                </div>
+            </div>
+            
+            <div class="contact-section">
+                <h2>📞 Biz Bilan Bog'lanish</h2>
+                <p style="margin-top: 15px; margin-bottom: 30px;">Sizning savollaringiz va takliflaringizni kutib olish uchun tayyormiz:</p>
+                
+                <div class="contact-items">
+                    <div class="contact-item">
+                        <div class="contact-item-label">TELEFON</div>
+                        <div class="contact-item-value">+998 (50) 722-36-60</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-label">EMAIL</div>
+                        <div class="contact-item-value">meyliyevjamol54321@gmail.com</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-label">FAOLIYAT HUDUDI</div>
+                        <div class="contact-item-value">Butun O'zbekiston</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <p>© 2024 SMS Target Xizmati | Barcha huquqlar himoyalangan.</p>
+                <p style="margin-top: 10px;">Bu taklifnoma taqdim qilish sanasi: 2024 yil</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="print-button">
+        <button class="print-btn" onclick="window.print()">🖨️ PDF sifatida chop etish</button>
+    </div>
+</body>
+</html>
